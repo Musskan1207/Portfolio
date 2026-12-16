@@ -1,0 +1,50 @@
+@import "tailwindcss";
+
+:root {
+  --bg-surface: #fafafa;
+  --card-surface: #ffffff;
+  --text-primary: #0f172a;
+  --text-muted: #475569;
+  --text-subtle: #64748b;
+  --border-subtle: #e2e8f0;
+  --surface-soft: #f1f5f9;
+  --accent-primary: #2563eb;
+  --accent-secondary: #0ea5e9;
+  --accent-soft: rgba(37, 99, 235, 0.09);
+  --accent-border: rgba(37, 99, 235, 0.22);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  font-family: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+}
+
+.font-pairing-editorial .font-display {
+  font-family: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: -0.025em;
+}
+
+.font-pairing-editorial .font-serif-accent {
+  font-family: var(--font-instrument), Georgia, serif;
+}
+
+.font-pairing-geometric .font-display,
+.font-pairing-geometric .font-serif-accent {
+  font-family: var(--font-space), ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: -0.03em;
+}
+
+.font-pairing-technical .font-display,
+.font-pairing-technical .font-serif-accent {
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
+  letter-spacing: -0.03em;
+}
+
+.font-mono-tech {
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
+}

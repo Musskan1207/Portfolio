@@ -1,0 +1,179 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Profile {
+  id               String   @id @default("primary")
+  name             String
+  headline         String
+  roleBadge        String
+  location         String
+  email            String
+  phone            String
+  summary          String
+  githubUrl        String
+  linkedinUrl      String
+  resumeUrl        String
+  avatarUrl        String   @default("")
+  availabilityText String   @default("Open to AI/ML Engineering & RAG Architecture Roles")
+  updatedAt        DateTime @updatedAt
+}
+
+model ThemeSettings {
+  id                String   @id @default("primary")
+  preset            String   @default("light")
+  primaryAccent     String   @default("#2563EB")
+  secondaryAccent   String   @default("#0EA5E9")
+  backgroundSurface String   @default("#FAFAFA")
+  cardSurface       String   @default("#FFFFFF")
+  textPrimary       String   @default("#0F172A")
+  cardStyle         String   @default("bordered")
+  fontPairing       String   @default("editorial")
+  visibleSections   String   @default("{\"hero\":true,\"projects\":true,\"experience\":true,\"skills\":true,\"education\":true,\"certifications\":true,\"leadership\":true,\"contact\":true}")
+  updatedAt         DateTime @updatedAt
+}
+
+model Project {
+  id                    String    @id @default(cuid())
+  slug                  String    @unique
+  title                 String
+  year                  String
+  category              String
+  summary               String
+  highlights            String    @default("[]")
+  techStack             String    @default("[]")
+  githubUrl             String?
+  demoUrl               String?
+  screenshotUrl         String?
+  featured              Boolean   @default(false)
+  published             Boolean   @default(true)
+  sortOrder             Int       @default(0)
+  source                String    @default("manual")
+  githubRepoId          Int?      @unique
+  githubFullName        String?
+  githubStars           Int       @default(0)
+  githubForks           Int       @default(0)
+  githubLanguage        String?
+  githubUpdatedAt       DateTime?
+  isFork                Boolean   @default(false)
+  customTitleOverride   String?
+  customSummaryOverride String?
+  lastSyncedAt          DateTime?
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+}
+
+model Experience {
+  id           String   @id @default(cuid())
+  role         String
+  organization String
+  location     String   @default("")
+  period       String
+  description  String   @default("")
+  highlights   String   @default("[]")
+  sortOrder    Int      @default(0)
+  published    Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model Education {
+  id             String   @id @default(cuid())
+  degree         String
+  institution    String
+  location       String   @default("")
+  period         String
+  scoreOrDetails String   @default("")
+  sortOrder      Int      @default(0)
+  published      Boolean  @default(true)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+}
+
+model SkillCategory {
+  id        String   @id @default(cuid())
+  category  String
+  items     String   @default("[]")
+  sortOrder Int      @default(0)
+  published Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Certification {
+  id            String   @id @default(cuid())
+  title         String
+  issuer        String
+  year          String
+  credentialUrl String?
+  badgeLabel    String   @default("Verified")
+  sortOrder     Int      @default(0)
+  published     Boolean  @default(true)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+model Leadership {
+  id           String   @id @default(cuid())
+  role         String
+  organization String
+  period       String
+  description  String   @default("")
+  sortOrder    Int      @default(0)
+  published    Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model GithubSyncConfig {
+  id                  String    @id @default("primary")
+  githubUsername      String    @default("Musskan1207")
+  autoSyncEnabled     Boolean   @default(true)
+  syncIntervalMinutes Int       @default(60)
+  includeForks        Boolean   @default(false)
+  excludedRepos       String    @default("[]")
+  totalPublicRepos    Int       @default(0)
+  totalStars          Int       @default(0)
+  followers           Int       @default(0)
+  lastSyncAt          DateTime?
+  lastSyncStatus      String    @default("never")
+  lastSyncMessage     String    @default("")
+  updatedAt           DateTime  @updatedAt
+}
+
+model GithubSyncLog {
+  id             String   @id @default(cuid())
+  status         String
+  addedCount     Int      @default(0)
+  updatedCount   Int      @default(0)
+  unchangedCount Int      @default(0)
+  message        String
+  details        String   @default("[]")
+  createdAt      DateTime @default(now())
+}
+
+model InboxMessage {
+  id        String   @id @default(cuid())
+  name      String
+  email     String
+  subject   String
+  message   String
+  status    String   @default("unread")
+  starred   Boolean  @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model AdminUser {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  passwordHash String
+  name         String   @default("Muskan Kumari")
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
